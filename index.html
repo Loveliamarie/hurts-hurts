@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Duck English Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --duck-yellow: #facc15;
+            --duck-green: #22c55e;
+            --duck-slate: #334155;
+        }
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #fefce8;
+            color: var(--duck-slate);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        h1, h2, h3, .font-fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .massive-btn {
+            @apply transform transition-all duration-200 active:scale-95 hover:scale-105 shadow-xl rounded-3xl border-b-8 active:border-b-0 cursor-pointer;
+        }
+        .floating-duck {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        .cup-wrapper {
+            transition: transform 0.4s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+        .cup-visual {
+            transition: transform 0.4s ease-in-out;
+        }
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+        .hidden-screen { display: none !important; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="game-container" class="w-full max-w-[1800px] h-[90vh] bg-white rounded-[3rem] shadow-2xl border-8 border-yellow-400 overflow-hidden relative flex flex-col">
+        
+        <!-- INTRO SCREEN -->
+        <div id="screen-intro" class="flex-1 flex flex-col items-center justify-center space-y-12 p-8">
+            <div class="floating-duck select-none" style="font-size: clamp(8rem, 15vw, 15rem);">🦆</div>
+            <h1 class="text-7xl md:text-9xl font-bold text-yellow-500 text-center uppercase tracking-tighter">Lucky Duck</h1>
+            <p class="text-3xl text-slate-500 font-medium text-center">English Body & Health Review</p>
+            <div class="flex flex-col sm:flex-row gap-8">
+                <button onclick="showScreen('review')" class="massive-btn bg-yellow-400 border-yellow-600 text-white text-4xl px-12 py-6">Review Rules</button>
+                <button onclick="startGame()" class="massive-btn bg-green-500 border-green-700 text-white text-4xl px-12 py-6">Start Game</button>
+            </div>
+        </div>
+
+        <!-- REVIEW SCREEN -->
+        <div id="screen-review" class="hidden-screen flex-1 flex flex-col p-12 overflow-y-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-6xl font-bold text-yellow-500">Vocabulary Match</h2>
+                <button onclick="showScreen('intro')" class="massive-btn bg-slate-200 border-slate-400 text-slate-600 text-2xl px-6 py-2">Back</button>
+            </div>
+            
+            <div id="match-game" class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <!-- Matches -->
+            </div>
+
+            <div id="review-success-area" class="hidden mt-12 text-center">
+                <p class="text-4xl text-green-600 font-bold mb-8 animate-bounce">Amazing Job! You know your words!</p>
+                <div class="flex justify-center gap-6">
+                    <button onclick="showGrammarRules()" class="massive-btn bg-blue-500 border-blue-700 text-white text-3xl px-10 py-5">Sentence Patterns</button>
+                    <button onclick="resetReview()" class="massive-btn bg-slate-400 border-slate-600 text-white text-3xl px-10 py-5">Try Again</button>
+                </div>
+            </div>
+
+            <div id="grammar-modal" class="hidden mt-8 p-10 bg-blue-50 rounded-3xl border-4 border-blue-200">
+                <h3 class="text-4xl font-bold text-blue-600 mb-6">How to talk about health:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-2xl">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-blue-100">
+                        <p class="font-bold text-slate-400 mb-2">I / You / We / They</p>
+                        <p class="text-4xl">I <span class="text-blue-500 font-bold">have</span> a toothache.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-blue-100">
+                        <p class="font-bold text-slate-400 mb-2">He / She / It</p>
+                        <p class="text-4xl">She <span class="text-blue-500 font-bold">has</span> a fever.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-red-100">
+                        <p class="font-bold text-slate-400 mb-2">One Part (Singular)</p>
+                        <p class="text-4xl">My back <span class="text-red-500 font-bold">hurts</span>.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-red-100">
+                        <p class="font-bold text-slate-400 mb-2">Two+ Parts (Plural)</p>
+                        <p class="text-4xl">My feet <span class="text-red-500 font-bold">hurt</span>.</p>
+                    </div>
+                </div>
+                <button onclick="startGame()" class="mt-10 massive-btn bg-green-500 border-green-700 text-white text-4xl w-full py-6">Ready to Play!</button>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="screen-game" class="hidden-screen flex-1 flex h-full">
+            <div class="w-1/2 bg-slate-100 flex items-center justify-center p-12 border-r-4 border-slate-200 overflow-hidden">
+                <div id="game-visual" class="select-none filter drop-shadow-2xl text-center w-full break-words leading-tight"></div>
+            </div>
+            <div class="w-1/2 flex flex-col p-16 justify-center">
+                <div class="mb-8">
+                    <p id="game-stage-indicator" class="text-yellow-500 font-bold text-2xl uppercase tracking-widest mb-2"></p>
+                    <h2 id="game-prompt" class="text-5xl font-bold leading-tight"></h2>
+                </div>
+                <div id="game-options" class="flex flex-col gap-6">
+                    <!-- Options -->
+                </div>
+            </div>
+        </div>
+
+        <!-- MINI-GAME: LUCKY DUCK -->
+        <div id="screen-lucky-duck" class="hidden-screen flex-1 flex flex-col items-center justify-center bg-yellow-50 p-12">
+            <h2 id="shuffle-title" class="text-6xl font-bold text-yellow-600 mb-12">Look for the Duck!</h2>
+            
+            <!-- Cups Area -->
+            <div id="cups-area" class="w-full max-w-4xl relative h-[400px] overflow-visible">
+                
+                <!-- Cup 0 -->
+                <div id="cup-wrapper-0" onclick="chooseCup(0)" class="cup-wrapper absolute left-1/2 bottom-8 -ml-[7rem] w-[14rem] h-[18rem] cursor-pointer flex justify-center items-end">
+                    <div id="duck-0" class="duck-under hidden absolute text-[5rem] z-0 pb-4">🦆</div>
+                    <div id="cup-visual-0" class="cup-visual absolute text-[12rem] z-10 select-none leading-none drop-shadow-xl">🥤</div>
+                </div>
+
+                <!-- Cup 1 -->
+                <div id="cup-wrapper-1" onclick="chooseCup(1)" class="cup-wrapper absolute left-1/2 bottom-8 -ml-[7rem] w-[14rem] h-[18rem] cursor-pointer flex justify-center items-end">
+                    <div id="duck-1" class="duck-under hidden absolute text-[5rem] z-0 pb-4">🦆</div>
+                    <div id="cup-visual-1" class="cup-visual absolute text-[12rem] z-10 select-none leading-none drop-shadow-xl">🥤</div>
+                </div>
+
+                <!-- Cup 2 -->
+                <div id="cup-wrapper-2" onclick="chooseCup(2)" class="cup-wrapper absolute left-1/2 bottom-8 -ml-[7rem] w-[14rem] h-[18rem] cursor-pointer flex justify-center items-end">
+                    <div id="duck-2" class="duck-under hidden absolute text-[5rem] z-0 pb-4">🦆</div>
+                    <div id="cup-visual-2" class="cup-visual absolute text-[12rem] z-10 select-none leading-none drop-shadow-xl">🥤</div>
+                </div>
+
+            </div>
+            
+            <div id="duck-result" class="hidden fixed inset-0 z-50 bg-white/95 flex flex-col items-center justify-center p-8">
+                <div id="result-emoji" class="text-[15rem] mb-8 select-none animate-bounce" style="line-height: 1;"></div>
+                <h3 id="result-text" class="text-6xl font-bold mb-4"></h3>
+                <div id="quick-review" class="bg-slate-100 p-8 rounded-3xl border-l-8 border-yellow-400 mb-8 max-w-2xl w-full">
+                    <p class="text-slate-400 text-xl font-bold mb-2 uppercase tracking-wide">Quick Review</p>
+                    <p id="review-content" class="text-3xl text-slate-700"></p>
+                </div>
+                <button onclick="nextQuestion()" class="massive-btn bg-green-500 border-green-700 text-white text-4xl px-16 py-6">Next Question ➜</button>
+            </div>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="screen-end" class="hidden-screen flex-1 flex flex-col items-center justify-center p-12 bg-yellow-400 text-white">
+            <div class="text-[12rem] mb-4" style="line-height: 1;">👑</div>
+            <h2 class="text-9xl font-bold mb-4 font-fredoka">FINISH!</h2>
+            <div class="text-4xl mb-12 bg-white/20 p-8 rounded-3xl">
+                Final Score: <span id="final-score" class="text-7xl font-bold ml-4">0</span>
+            </div>
+            <button onclick="location.reload()" class="massive-btn bg-white text-yellow-500 border-slate-200 text-4xl px-16 py-6">Play Again</button>
+        </div>
+
+        <!-- Score Bar -->
+        <div id="score-bar" class="hidden absolute top-8 right-8 bg-white/90 backdrop-blur px-8 py-4 rounded-full border-4 border-yellow-400 shadow-lg z-40">
+            <span class="text-2xl font-bold text-slate-500">SCORE: </span>
+            <span id="score-val" class="text-4xl font-bold text-yellow-500">0</span>
+        </div>
+    </div>
+
+    <script>
+        const vocab = [
+            { id: 'toothache', emoji: '🦷😖', word: 'toothache' },
+            { id: 'runny_nose', emoji: '🤧', word: 'runny nose' },
+            { id: 'headache', emoji: '🤯', word: 'headache' },
+            { id: 'fever', emoji: '🤒', word: 'fever' },
+            { id: 'foot', emoji: '🦶', word: 'foot' },
+            { id: 'feet', emoji: '👣', word: 'feet' },
+            { id: 'legs', emoji: '🦵🦵', word: 'legs' },
+            { id: 'hands', emoji: '🙌', word: 'hands' },
+            { id: 'eyes', emoji: '👀', word: 'eyes' }
+        ];
+
+        const questions = [
+            { stage: 1, type: 'spelling', visual: '🦷😖', prompt: 'Which word is correct?', options: ['toothake', 'toothache', 'tooothache'], answer: 'toothache', review: 'It is a toothache.' },
+            { stage: 1, type: 'spelling', visual: '🤧', prompt: 'Choose the spelling:', options: ['runny nose', 'runy nose', 'runni nose'], answer: 'runny nose', review: 'He has a runny nose.' },
+            { stage: 1, type: 'spelling', visual: '👣', prompt: 'Are these foot or feet?', options: ['foot', 'feets', 'feet'], answer: 'feet', review: 'These are feet (plural).' },
+            { stage: 2, type: 'fill', visual: '🤒', prompt: 'What\'s wrong? He has a _____.', options: ['fever', 'feet', 'eyes'], answer: 'fever', review: 'He has a fever.' },
+            { stage: 2, type: 'fill', visual: '🤯', prompt: 'I have a _____.', options: ['foot', 'headache', 'hand'], answer: 'headache', review: 'I have a headache.' },
+            { stage: 2, type: 'fill', visual: '👀', prompt: 'My _____ hurt.', options: ['eye', 'eyes', 'headache'], answer: 'eyes', review: 'My eyes hurt (plural).' },
+            { stage: 2, type: 'fill', visual: '🦶', prompt: 'My _____ hurts.', options: ['feet', 'legs', 'foot'], answer: 'foot', review: 'My foot hurts (singular).' },
+            { stage: 3, type: 'sentence', visual: '👧 ➡️ 🤧', prompt: 'What\'s wrong?', options: ['She has a runny nose.', 'He has a runny nose.', 'She have a runny nose.'], answer: 'She has a runny nose.', review: 'She has a runny nose.' },
+            { stage: 3, type: 'sentence', visual: '👦 ➡️ 🤯', prompt: 'What\'s wrong?', options: ['He has a headache.', 'He hurts headache.', 'He have a headache.'], answer: 'He has a headache.', review: 'He has a headache.' },
+            { stage: 3, type: 'sentence', visual: '👵 ➡️ 🦷😖', prompt: 'What\'s wrong?', options: ['She has a toothache.', 'Her tooth hurts.', 'Both are correct!'], answer: 'Both are correct!', review: 'She has a toothache / Her tooth hurts.' }
+        ];
+
+        let currentScore = 0;
+        let currentQuestionIndex = 0;
+        let matchedCount = 0;
+        let selectedMatch = null;
+        
+        let cupOrder = [0, 1, 2];
+        let duckInCup = 0; 
+        let isShuffling = false;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('#game-container > div').forEach(div => {
+                if (div.id.startsWith('screen-')) div.classList.add('hidden-screen');
+            });
+            const activeScreen = document.getElementById(`screen-${screenId}`);
+            if (activeScreen) activeScreen.classList.remove('hidden-screen');
+            
+            const scoreBar = document.getElementById('score-bar');
+            if (screenId === 'game' || screenId === 'lucky-duck') {
+                scoreBar.classList.remove('hidden');
+            } else {
+                scoreBar.classList.add('hidden');
+            }
+            if (screenId === 'review') resetReview();
+        }
+
+        function startGame() {
+            currentScore = 0;
+            currentQuestionIndex = 0;
+            updateScore(0);
+            showScreen('game');
+            loadQuestion();
+        }
+
+        function updateScore(points) {
+            currentScore += points;
+            document.getElementById('score-val').innerText = currentScore;
+        }
+
+        function resetReview() {
+            matchedCount = 0;
+            selectedMatch = null;
+            document.getElementById('review-success-area').classList.add('hidden');
+            document.getElementById('grammar-modal').classList.add('hidden');
+            const matchGame = document.getElementById('match-game');
+            matchGame.innerHTML = '';
+            
+            const items = [...vocab];
+            const emojis = items.map(i => ({ type: 'emoji', val: i.emoji, id: i.id }));
+            const words = items.map(i => ({ type: 'word', val: i.word, id: i.id }));
+            const all = [...emojis, ...words].sort(() => Math.random() - 0.5);
+
+            all.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = "p-6 bg-white border-4 border-slate-200 rounded-3xl text-4xl hover:border-yellow-400 transition-all shadow-sm";
+                btn.innerText = item.val;
+                btn.dataset.id = item.id;
+                btn.dataset.type = item.type;
+                btn.onclick = () => handleMatch(btn);
+                matchGame.appendChild(btn);
+            });
+        }
+
+        function handleMatch(btn) {
+            if (btn.classList.contains('bg-green-100')) return;
+            if (!selectedMatch) {
+                selectedMatch = btn;
+                btn.classList.add('ring-4', 'ring-yellow-400', 'scale-105');
+            } else {
+                if (selectedMatch.dataset.id === btn.dataset.id && selectedMatch.dataset.type !== btn.dataset.type) {
+                    btn.classList.add('bg-green-100', 'border-green-400', 'text-green-600', 'pointer-events-none');
+                    selectedMatch.classList.add('bg-green-100', 'border-green-400', 'text-green-600', 'pointer-events-none');
+                    selectedMatch.classList.remove('ring-4', 'ring-yellow-400', 'scale-105');
+                    matchedCount++;
+                    selectedMatch = null;
+                    if (matchedCount === vocab.length) {
+                        document.getElementById('review-success-area').classList.remove('hidden');
+                    }
+                } else {
+                    const first = selectedMatch;
+                    first.classList.add('bg-red-100', 'shake');
+                    btn.classList.add('bg-red-100', 'shake');
+                    selectedMatch = null;
+                    setTimeout(() => {
+                        first.classList.remove('ring-4', 'ring-yellow-400', 'scale-105', 'bg-red-100', 'shake');
+                        btn.classList.remove('bg-red-100', 'shake');
+                    }, 500);
+                }
+            }
+        }
+
+        function showGrammarRules() {
+            document.getElementById('grammar-modal').classList.remove('hidden');
+            document.getElementById('review-success-area').classList.add('hidden');
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            document.getElementById('game-stage-indicator').innerText = `Stage ${q.stage}: ${q.type}`;
+            
+            const visualBox = document.getElementById('game-visual');
+            visualBox.innerText = q.visual;
+            
+            // Dynamically resize: Huge for single emojis, smaller for sentence blocks
+            if (q.visual.length > 4) {
+                visualBox.style.fontSize = "clamp(3rem, 6vw, 10rem)";
+            } else {
+                visualBox.style.fontSize = "clamp(8rem, 15vw, 20rem)";
+            }
+            
+            document.getElementById('game-prompt').innerText = q.prompt;
+            const optionsBox = document.getElementById('game-options');
+            optionsBox.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "massive-btn bg-white border-slate-200 text-3xl p-8 text-left hover:bg-yellow-50";
+                btn.innerText = opt;
+                btn.onclick = (e) => checkAnswer(opt, e.currentTarget);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(choice, element) {
+            const q = questions[currentQuestionIndex];
+            if (choice === q.answer) {
+                initLuckyDuck();
+            } else {
+                element.classList.add('shake', 'bg-red-50', 'border-red-400');
+                setTimeout(() => element.classList.remove('shake'), 500);
+            }
+        }
+
+        // --- LUCKY DUCK ---
+        function positionCups() {
+            const containerWidth = document.getElementById('cups-area').offsetWidth;
+            const spacing = Math.min(300, Math.max(150, containerWidth / 3.5)); 
+            
+            cupOrder.forEach((cupId, slotIndex) => {
+                const el = document.getElementById(`cup-wrapper-${cupId}`);
+                const xPos = (slotIndex - 1) * spacing;
+                el.style.transform = `translateX(${xPos}px)`;
+            });
+        }
+
+        function initLuckyDuck() {
+            showScreen('lucky-duck');
+            document.getElementById('duck-result').classList.add('hidden');
+            document.getElementById('shuffle-title').innerText = "Look for the Duck!";
+            
+            cupOrder = [0, 1, 2];
+            duckInCup = Math.floor(Math.random() * 3);
+            
+            // Hide all ducks initially, then only show the specific one
+            document.querySelectorAll('.duck-under').forEach(d => d.classList.add('hidden'));
+            const winningDuck = document.getElementById(`duck-${duckInCup}`);
+            winningDuck.classList.remove('hidden');
+
+            // Reset cup visuals (lower them all)
+            document.querySelectorAll('.cup-visual').forEach(c => c.style.transform = `translateY(0px)`);
+
+            positionCups();
+
+            // PRE-SHUFFLE REVEAL: Lift the specific cup visual to show the duck
+            setTimeout(() => {
+                const winningVisual = document.getElementById(`cup-visual-${duckInCup}`);
+                
+                // Lift cup off the duck
+                winningVisual.style.transform = `translateY(-150px)`;
+                
+                setTimeout(() => {
+                    // Lower cup to hide the duck again
+                    winningVisual.style.transform = `translateY(0px)`;
+                    
+                    // Wait for the CSS transition (400ms) to finish covering the duck,
+                    // THEN hide the duck completely so it doesn't peek during shuffle
+                    setTimeout(() => {
+                        winningDuck.classList.add('hidden');
+                        startShuffle();
+                    }, 400);
+                }, 1500);
+            }, 600);
+        }
+
+        async function startShuffle() {
+            isShuffling = true;
+            document.getElementById('shuffle-title').innerText = "Shuffling... 🦆";
+            
+            const iterations = 10;
+            for (let i = 0; i < iterations; i++) {
+                const idx1 = Math.floor(Math.random() * 3);
+                let idx2 = Math.floor(Math.random() * 3);
+                while (idx2 === idx1) idx2 = Math.floor(Math.random() * 3);
+                
+                // Swap positions in the order array
+                const temp = cupOrder[idx1];
+                cupOrder[idx1] = cupOrder[idx2];
+                cupOrder[idx2] = temp;
+                
+                positionCups();
+                
+                // Progressively get faster
+                await new Promise(r => setTimeout(r, Math.max(200, 500 - (i * 35))));
+            }
+            
+            isShuffling = false;
+            document.getElementById('shuffle-title').innerText = "Pick a Cup!";
+        }
+
+        function chooseCup(cupId) {
+            if (isShuffling) return;
+            
+            const win = (cupId === duckInCup);
+            const resultEmoji = document.getElementById('result-emoji');
+            const resultText = document.getElementById('result-text');
+            const reviewText = document.getElementById('review-content');
+            const resultOverlay = document.getElementById('duck-result');
+            
+            // Restore the hidden duck before lifting cups
+            document.getElementById(`duck-${duckInCup}`).classList.remove('hidden');
+
+            // REVEAL ALL: Lift every single cup to show the duck (and the empty spaces)
+            document.querySelectorAll('.cup-visual').forEach(c => {
+                c.style.transform = `translateY(-180px)`;
+            });
+
+            setTimeout(() => {
+                resultOverlay.classList.remove('hidden');
+                reviewText.innerText = questions[currentQuestionIndex].review;
+                if (win) {
+                    updateScore(3);
+                    resultText.innerText = "LUCKY DUCK! +3 Points";
+                    resultText.className = "text-6xl font-bold mb-4 text-green-500 font-fredoka";
+                    resultEmoji.innerText = "🤩"; 
+                } else {
+                    updateScore(1);
+                    resultText.innerText = "MISSED IT! +1 Point";
+                    resultText.className = "text-6xl font-bold mb-4 text-red-500 font-fredoka";
+                    resultEmoji.innerText = "😢";
+                }
+            }, 1000); // Gives them a second to see all cups lifted
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                showScreen('game');
+                loadQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            showScreen('end');
+            document.getElementById('final-score').innerText = currentScore;
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('screen-lucky-duck').classList.contains('hidden-screen')) {
+                positionCups();
+            }
+        });
+    </script>
+</body>
+</html>
